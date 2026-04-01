@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Climate Tracker – deep navy dark theme */
+    --background: 0.13 0.03 245;
+    --foreground: 0.95 0.02 240;
+    --card: 0.16 0.035 245;
+    --card-foreground: 0.95 0.02 240;
+    --popover: 0.17 0.04 245;
+    --popover-foreground: 0.95 0.02 240;
+    --primary: 0.78 0.12 220;
+    --primary-foreground: 0.13 0.03 245;
+    --secondary: 0.19 0.04 245;
+    --secondary-foreground: 0.95 0.02 240;
+    --muted: 0.19 0.04 245;
+    --muted-foreground: 0.73 0.04 240;
+    --accent: 0.78 0.12 220;
+    --accent-foreground: 0.13 0.03 245;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.25 0.05 245;
+    --input: 0.22 0.045 245;
+    --ring: 0.78 0.12 220;
+    --chart-1: 0.78 0.12 220;
+    --chart-2: 0.65 0.18 160;
+    --chart-3: 0.75 0.2 90;
+    --chart-4: 0.72 0.2 45;
+    --chart-5: 0.65 0.22 25;
+    --sidebar: 0.17 0.04 245;
+    --sidebar-foreground: 0.95 0.02 240;
+    --sidebar-primary: 0.78 0.12 220;
+    --sidebar-primary-foreground: 0.13 0.03 245;
+    --sidebar-accent: 0.22 0.045 245;
+    --sidebar-accent-foreground: 0.95 0.02 240;
+    --sidebar-border: 0.25 0.05 245;
+    --sidebar-ring: 0.78 0.12 220;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Map tooltip */
+.rsm-geography {
+  outline: none;
+}
+
+/* Glowing dot */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.3);
+  }
+}
+
+.city-dot-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Search dropdown */
+.search-dropdown {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(var(--border)) transparent;
+}
